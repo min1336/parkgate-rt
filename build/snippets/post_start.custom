@@ -1,0 +1,7 @@
+# ParkGate RT - start the controller at boot (mkqnximage snippet).
+# Runs at the end of startup.sh; ksh syntax.
+if [ -x /system/bin/parklock ]; then
+    /system/bin/parklock --duration=0 --tick-hz=1000 --quiet > /data/parkgate.log 2>&1 &
+    waitfor /dev/parkctl 5
+    echo "ParkGate RT: resource manager ready at /dev/parkctl" >> /data/parkgate.log
+fi
