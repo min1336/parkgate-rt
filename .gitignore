@@ -1,0 +1,23 @@
+# build outputs (host)
+parklock
+parkctl
+test_core
+*.o
+*.sym
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# QEMU images and local SDP artifacts never belong in the repo
+qnx-images/
+*.img
+*.bin
+*.vmdk
+output/
+local/
+
+# editor / OS
+.DS_Store
+*.swp
