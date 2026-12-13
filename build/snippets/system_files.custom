@@ -1,0 +1,6 @@
+# ParkGate RT - boot-time image content (mkqnximage snippet).
+# Installed by build/install-snippets.sh, which substitutes @ROOT@.
+#
+# mkqnx6fsimg buildfile format: target_path = host_path
+[uid=0 gid=0 perms=0755] /system/bin/parklock = @ROOT@/parklock
+[uid=0 gid=0 perms=0755] /system/bin/parkctl  = @ROOT@/parkctl
