@@ -1,0 +1,9 @@
+ok  baseline status and control ticks
+ok  normal open / dwell / close cycle
+ok  obstruction while closing -> reverse, alarm, recovery
+ok  shipped obstruction scenario reverses the gate
+ok  lot full -> arrival refused, gate stays closed
+ok  control-thread stall -> watchdog -> fail-safe open -> reset
+ok  20+ safety reactions inside the 50 ms budget
+
+7/7 integration tests passed
