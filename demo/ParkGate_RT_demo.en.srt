@@ -1,77 +1,40 @@
 1
-00:00:00,400 --> 00:00:05,200
-This is QNX 8.0 on QEMU, controlling a parking barrier.
+00:00:00,000 --> 00:00:13,200
+This is QNX 8.0 running on QEMU, driving a parking barrier.
 
 2
-00:00:05,200 --> 00:00:12,000
-The rule I care about is one line: when someone walks into
-a closing gate, it has to reverse — not eventually, now.
+00:00:13,200 --> 00:00:30,580
+QNX 8.0 on the target; /dev/parkctl is a real resource manager node.
 
 3
-00:00:12,500 --> 00:00:20,000
-A car arrives. The controller opens, waits for the vehicle
-to clear the loop, dwells one and a half seconds, then closes.
+00:00:30,580 --> 00:00:41,360
+pidin on the target: control thread 62, supervisor 65, resource manager 10.
 
 4
-00:00:20,000 --> 00:00:29,000
-Every reaction is timed from the sensor edge to the tick
-that changed the motor command. p50 here is under a millisecond.
+00:00:41,360 --> 00:00:57,090
+A car arrives: open, wait for the loop to clear, dwell 1.5 s, close.
 
 5
-00:00:45,000 --> 00:00:55,000
-Now a pedestrian crosses while the barrier is closing.
+00:00:57,090 --> 00:01:15,130
+Beam blocked while closing: measured p50 0.888 ms, max 1.867 ms, 0 misses of 50 ms.
 
 6
-00:00:55,000 --> 00:01:06,000
-The beam event goes through the resource manager, and the
-control thread sees it on its next tick and commands reverse.
+00:01:15,130 --> 00:01:35,920
+Control thread stalled 250 ms: the supervisor forces the gate OPEN and latches the alarm.
 
 7
-00:01:06,000 --> 00:01:16,000
-Measured reaction: under a millisecond, against a fifty
-millisecond budget.
+00:01:35,920 --> 00:01:47,800
+Same binary, same load. The control thread at priority 62 (rt on) with one competing CPU hog.
 
 8
-00:01:16,000 --> 00:01:28,000
-That number is a counter, not a claim. A single sample above
-the budget increments "deadline misses" — and it stays at zero.
+00:01:47,800 --> 00:01:59,680
+Same control loop at priority 1 (rt off). Cycle jitter goes from 14.9 ms to 203 ms.
 
 9
-00:01:30,500 --> 00:01:38,000
-I just blocked the control thread for 250 milliseconds.
+00:01:59,680 --> 00:02:16,400
+Measured on the QNX target. The real-time priority buys bounded jitter, not lower averages.
 
 10
-00:01:38,000 --> 00:01:48,000
-The supervisor runs above it, on a kernel timer pulse.
-Three missed periods and it takes over.
+00:02:16,400 --> 00:02:31,800
+Resource manager, real-time control loop, and a watchdog that assumes the loop will fail.
 
-11
-00:01:48,000 --> 00:01:58,000
-The gate is driven open, the alarm latches, and the controller
-will not resume by itself. Only an operator reset brings it back.
-
-12
-00:02:06,000 --> 00:02:16,000
-Same binary, same workload, same sensor script.
-The only change is the control thread's priority.
-
-13
-00:02:16,000 --> 00:02:26,000
-At priority 62, a competing CPU hog cannot delay the interlock —
-p99 stays in the same range.
-
-14
-00:02:26,000 --> 00:02:38,000
-At priority 1, the same code misses the deadline. The watchdog
-catches it — correct behaviour, and still the wrong outcome
-for a gate.
-
-15
-00:02:40,500 --> 00:02:51,000
-ParkGate RT: a resource manager, a real-time control loop, and a
-watchdog that assumes the loop will fail.
-
-16
-00:02:51,000 --> 00:02:55,000
-The code, the QNX evidence map and a 45-minute codelab
-are in the repository. Thanks.
