@@ -1,0 +1,78 @@
+# ssh ready 11s after qemu start
+ParkGate RT - QNX 8.0 target
+QNX SDP 8.0 (QNX Everywhere) / QEMU x86_64 guest
+
+$ uname -a
+QNX parkgate 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+$ /data/parklock --duration=120 --quiet &
+
+$ ls -l /dev/parkctl
+nrw-rw-rw-  1 root root 0 2026-12-14 00:58 /dev/parkctl
+
+$ /data/parkctl info
+ParkGate RT 1.0.0 on qnx (1000 Hz, 4 bays, rt=on)
+
+$ pidin -p 618518    # control 62, supervisor 65, resmgr 10
+     pid tid name                         prio STATE          Blocked                     
+  618518   1 data/parklock                 10f RECEIVE        1                           
+  618518   2 data/parklock                 62f NANOSLEEP                                  
+  618518   3 data/parklock                 65f RECEIVE        2                           
+  618518   4 data/parklock                 10r SIGWAITINFO                                
+  618518   5 data/parklock                 10r NANOSLEEP                                  
+
+$ /data/parkctl status
+ParkGate RT | qnx 1.0.0 | 1000 Hz rt=on
++----------------------------------------------------------------+
+| gate  CLOSED     [....................]   0%
+| bays  [1]free [2]free [3]free [4]free   free 4/4
+| flow  events 0        commands 0        denied 0
+| react p50   0.000  p99   0.000  max   0.000 ms
+|       reactions 0  last   0.000 ms  deadline misses 0
+| time  uptime    3.1 s  ticks 3076  jitter max 9.494 ms
+| alarm off  fail-safe: none
++----------------------------------------------------------------+
+
+$ /data/parkctl sim --scenario=arrival
+replaying 'arrival': one car, normal open/dwell/close cycle
+
+$ /data/parkctl sim --scenario=obstruction   # beam blocked while closing
+replaying 'obstruction': beam blocked while closing: immediate reverse
+
+$ /data/parkctl status   # obstruction reaction timed on the target
+ParkGate RT | qnx 1.0.0 | 1000 Hz rt=on
++----------------------------------------------------------------+
+| gate  CLOSED     [....................]   0%
+| bays  [1]free [2]OCC  [3]OCC  [4]free   free 2/4
+| flow  events 8        commands 6        denied 0
+| react p50   0.888  p99   1.867  max   1.867 ms
+|       reactions 3  last   1.867 ms  deadline misses 0
+| time  uptime   18.6 s  ticks 18491  jitter max 10.399 ms
+| alarm off  fail-safe: none
++----------------------------------------------------------------+
+
+$ /data/parkctl event stall:250   # control thread stops for 250 ms
+
+$ /data/parkctl status   # watchdog fired: gate forced OPEN, alarm latched
+ParkGate RT | qnx 1.0.0 | 1000 Hz rt=on
++----------------------------------------------------------------+
+| gate  FAULT      [####################] 100%
+| bays  [1]free [2]OCC  [3]OCC  [4]free   free 2/4
+| flow  events 9        commands 7        denied 0
+| react p50   0.888  p99   1.867  max   1.867 ms
+|       reactions 3  last   1.867 ms  deadline misses 0
+| time  uptime   19.6 s  ticks 19280  jitter max 10.399 ms
+| alarm ON   fail-safe: watchdog
++----------------------------------------------------------------+
+
+$ /data/parkctl fault none   # operator reset
+
+$ /data/parkctl bench --cycles=6
+cycle 1/6 ok
+cycle 2/6 ok
+cycle 3/6 ok
+cycle 4/6 ok
+cycle 5/6 ok
+cycle 6/6 ok
+
+$ kill 618518
