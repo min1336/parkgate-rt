@@ -1,13 +1,12 @@
 # Devpost submission — copy/paste text
 
-Fill the links marked `TODO` after the repository and video exist, then
-paste the sections below into the Devpost form. Everything else is final.
+This file holds the text that is in the Devpost form. Everything below is final.
 
 - **Project name:** ParkGate RT
 - **Tagline:** A deterministic parking-gate interlock for QNX 8.0
 - **Category:** Automotive & Mobility
 - **Repository:** https://github.com/min1336/parkgate-rt
-- **Video:** `TODO: https://youtu.be/<id>` (public, under 3 minutes)
+- **Video:** https://youtu.be/JpvHQFgxsBM (public, 2:34)
 - **Codelab (bonus):** https://github.com/min1336/parkgate-rt/blob/main/docs/CODELAB.md
 - **Built with:** C, QNX 8.0, QNX SDP 8.0, QEMU, POSIX threads, resource manager, devctl, pulses, mkqnximage
 
