@@ -1,0 +1,34 @@
+# ParkGate RT — QNX 8.0 image for QEMU (x86_64)
+#
+#   source ~/qnx800/qnxsdp-env.sh
+#   cd build && mkifs qnx-parkgate.build ../parkgate-qemu.ifs
+#   qemu-system-x86_64 -kernel parkgate-qemu.ifs -m 2G -smp 2 -nographic
+#
+# Everything the demo needs lives in the image: the two parkgate binaries, the
+# 8250 serial driver for QEMU's console, a shell and the script that drives the
+# scenarios. Adjust the QNX_TARGET paths if your SDP lives elsewhere.
+# SPDX-License-Identifier: Apache-2.0
+
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86 -v
+    PATH=/proc/boot:/bin:/sbin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] .script = {
+    devc-ser8250 -e -b 115200 0x3f8,4
+    sleep 1
+    /proc/boot/shell /proc/boot/demo.ksh > /dev/ser1 2>&1
+    echo "=== demo finished ===" > /dev/ser1 2>&1
+    sleep 2
+    shutdown
+}
+
+libc.so.6 = /workspace/qnx800/target/qnx/x86_64/lib/libc.so.6
+libsocket.so.4 = /workspace/qnx800/target/qnx/x86_64/lib/libsocket.so.4
+ldqnx-64.so.2 = /workspace/qnx800/target/qnx/x86_64/usr/lib/ldqnx-64.so.2
+devc-ser8250 = /workspace/qnx800/target/qnx/x86_64/sbin/devc-ser8250
+shell = /workspace/qnx800/target/qnx/x86_64/bin/ksh
+pidin = /workspace/qnx800/target/qnx/x86_64/bin/pidin
+parklock = /workspace/contests/qnx-hackathon/build/parklock
+parkctl = /workspace/contests/qnx-hackathon/build/parkctl
+demo.ksh = /workspace/contests/qnx-hackathon/build/demo.ksh
