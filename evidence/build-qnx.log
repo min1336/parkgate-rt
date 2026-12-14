@@ -1,0 +1,15 @@
+$ qcc -V
+cc: targets available in /workspace/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64	(default)
+
+$ make   # qcc -Vgcc_ntox86_64
+(no output above = no warnings)
+
+$ file parklock parkctl
+/tmp/parklock.build: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=de483781ac3baf677ca3725f48561296, with debug_info, not stripped
+/tmp/parkctl.build:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=8e1de26a8ac3dba2edfe9ee14719ede5, with debug_info, not stripped
