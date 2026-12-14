@@ -13,7 +13,7 @@ It runs on QNX 8.0 (QNX Everywhere) on QEMU or a Raspberry Pi 5, exposes a real
 resource manager at `/dev/parkctl`, and ships with a host-side CI harness so the
 safety logic can be reviewed and tested without an RTOS license.
 
-**Demo video:** `TODO — public YouTube link, under 3 minutes`
+**Demo video:** [ParkGate RT on QNX 8.0, 2:34](https://youtu.be/JpvHQFgxsBM) — recorded on the target
 
 ![ParkGate RT architecture](docs/parkgate-architecture.png)
 
