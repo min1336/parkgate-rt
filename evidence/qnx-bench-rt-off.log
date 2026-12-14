@@ -1,0 +1,17 @@
+# ssh ready 11s after qemu start
+=== control thread at priority 1 (rt=off), same 2 competing stress threads ===
+QNX parkgate 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+cycle 1/6 ok
+cycle 2/6 ok
+cycle 3/6 ok
+ParkGate RT | qnx 1.0.0 | 1000 Hz rt=off
++----------------------------------------------------------------+
+| gate  FAULT      [####################] 100%
+| bays  [1]free [2]free [3]free [4]free   free 4/4
+| flow  events 14       commands 8        denied 0
+| react p50   0.129  p99   0.653  max   0.653 ms
+|       reactions 4  last   0.653 ms  deadline misses 0
+| time  uptime   11.9 s  ticks 11631  jitter max 203.475 ms
+| alarm ON   fail-safe: watchdog
++----------------------------------------------------------------+
+timeout waiting for gate=3 alarm=-1
